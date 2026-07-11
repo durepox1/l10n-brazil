@@ -219,7 +219,10 @@ class AccountMoveSimpleNacional(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.env["account.fiscal.position"]
+            .with_company(self.company_data["company"])
+            ._get_fiscal_position(self.partner_a)
+            .id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,

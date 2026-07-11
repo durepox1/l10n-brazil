@@ -818,6 +818,12 @@ class Tax(models.Model):
               TAX_DICT_VALUES).
         """
 
+        company = kwargs.get("company") or self.env.company
+        currency = kwargs.get("currency") or company.currency_id
+        if not currency:
+            currency = self.env.company.currency_id
+        kwargs.update(company=company, currency=currency)
+
         result_amounts = {
             "amount_included": 0.00,
             "amount_not_included": 0.00,

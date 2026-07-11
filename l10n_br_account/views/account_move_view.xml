@@ -76,7 +76,11 @@
                     <field name="fiscal_document_id" required="0" invisible="1" />
                     <field name="create_date" invisible="1" />
                     <field name="operation_name" invisible="1" />
-                    <field name="comment_ids" invisible="1" />
+                    <field
+                        name="comment_ids"
+                        invisible="1"
+                        groups="l10n_br_fiscal.group_user"
+                    />
                 </group>
             </xpath>
             <field name="ref" position="after">
