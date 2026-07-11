@@ -125,6 +125,13 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
         cls.pis_wh_tax_definition_empresa_lc.state = "expired"
         cls.cofins_wh_tax_definition_empresa_lc.state = "expired"
 
+        cls.expected_fiscal_position_id = (
+            cls.env["account.fiscal.position"]
+            .with_company(cls.company_data["company"])
+            ._get_fiscal_position(cls.partner_a)
+            .id
+        )
+
     @classmethod
     def setup_independent_company(cls, **kwargs):
         """Override to create Lucro Presumido company for tests.
@@ -352,7 +359,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,
@@ -558,7 +565,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,
@@ -786,7 +793,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 963.77,
@@ -1002,7 +1009,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 0.0,
@@ -1365,7 +1372,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_purchase"].id,
             "date": fields.Date.from_string("2019-01-31"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,
@@ -1595,7 +1602,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,
@@ -1809,7 +1816,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_sale"].id,
             "date": fields.Date.from_string("2019-01-01"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 0.0,
@@ -2098,7 +2105,7 @@ class AccountMoveLucroPresumido(AccountMoveBRCommon):
             "currency_id": self.company_data["currency"].id,
             "journal_id": self.company_data["default_journal_purchase"].id,
             "date": fields.Date.from_string("2019-01-31"),
-            "fiscal_position_id": False,
+            "fiscal_position_id": self.expected_fiscal_position_id,
             "payment_reference": False,
             "invoice_payment_term_id": self.pay_terms_a.id,
             "amount_untaxed": 1000.0,

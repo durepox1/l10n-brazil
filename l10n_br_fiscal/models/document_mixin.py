@@ -331,6 +331,7 @@ class FiscalDocumentMixin(models.AbstractModel):
         comodel_name="l10n_br_fiscal.comment",
         string="Comments",
         domain=[("object", "=", FISCAL_COMMENT_DOCUMENT)],
+        groups="l10n_br_fiscal.group_user",
         compute="_compute_comment_ids",
         store=True,
     )
