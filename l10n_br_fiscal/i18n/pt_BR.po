@@ -7616,7 +7616,7 @@ msgstr "Movimentos de Estoque?"
 #. module: l10n_br_fiscal
 #: model:ir.model.fields.selection,name:l10n_br_fiscal.selection__product_template__type__product
 msgid "Storable Product"
-msgstr ""
+msgstr "Produto estocável"
 
 #. module: l10n_br_fiscal
 #: model:ir.model.fields,field_description:l10n_br_fiscal.field_l10n_br_fiscal_service_type__withholding_possible
