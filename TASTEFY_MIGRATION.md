@@ -12,9 +12,10 @@ upstream migration snapshots that are not merged yet.
 | `l10n_br_fiscal_certificate` | OCA PR #4553 | `6bedd84a8509ac6531ecac2105841ad4477702ab` |
 | `l10n_br_account` | closed OCA PR #4585 | `2c2cdb3f13634959196999fc9cd0c73c78f34a40` |
 | `l10n_br_coa_generic` | OCA PR #4605 | `029e4bc604b7c0113e747e2a29b51be732c888dd` |
+| `l10n_br_coa_simple` | OCA PR #4606 | `32a763bfaf51af840c66845da728d6c3c5eb336e` |
+| `l10n_br_mis_report` | OCA PR #4607 | `dc8d20c1ed55315d6b819000d3509663604afb91` |
 
 Tastefy-specific business rules do not belong in this repository. Changes here
 are restricted to migration compatibility, tests, and fixes intended to be
 proposed upstream. Every imported snapshot must be removed when the equivalent
 addon is merged into OCA `19.0`.
-
