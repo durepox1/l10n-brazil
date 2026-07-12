@@ -17,6 +17,7 @@ class AccountMoveLine(models.Model):
         "l10n_br_account.decorator.mixin",
     ]
     _inherits = {_fiscal_decorator_model: "fiscal_document_line_id"}
+    _optional_inherits = frozenset({"fiscal_document_line_id"})
 
     @api.model
     def default_get(self, fields_list):

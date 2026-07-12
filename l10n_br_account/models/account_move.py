@@ -43,6 +43,7 @@ class AccountMove(models.Model):
     # document (or the one currently imported or edited). In this case,
     # fiscal_document_ids contains all the line fiscal documents.
     _inherits = {_fiscal_decorator_model: "fiscal_document_id"}
+    _optional_inherits = frozenset({"fiscal_document_id"})
 
     _order = "date DESC, name DESC"
 
